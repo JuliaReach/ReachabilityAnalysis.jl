@@ -44,7 +44,7 @@ function post(alg::TMJets21a{N}, ivp::IVP{<:AbstractContinuousSystem}, timespan;
 
     # call external solver
     TMSol = validated_integ(f!, X0tm, t0, T, orderQ, orderT,
-                            abstol, params;
+                            abstol, default_space[], params;
                             maxsteps=maxsteps,
                             parse_eqs=parse_eqs,
                             adaptive=adaptive,
