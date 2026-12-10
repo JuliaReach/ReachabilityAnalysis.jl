@@ -334,7 +334,7 @@ end
 const DEFAULT_NSTEPS = 100
 
 function _default_cpost(S::AbstractContinuousSystem, X0, ishybrid, Δt; kwargs...)
-    if isaffine(S)
+    if islinear(S) || isaffine(S)
         if haskey(kwargs, :δ)
             δ = kwargs[:δ]
         elseif haskey(kwargs, :N)
