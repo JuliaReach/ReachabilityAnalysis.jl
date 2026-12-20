@@ -25,7 +25,9 @@ import Aqua, ExplicitImports
                                                :_orbit_krylov!, :_phiv, :reach_homog_krylov_LGG09!,
                                                :reach_inhomog_krylov_LGG09!,
                                                # ReachabilityAnalysisJuMPExt
-                                               :ContCH, :_get_e, :get_solver, :has_solver, :ω)
+                                               :ContCH, :_get_e, :get_solver, :has_solver, :ω,
+                                               # ReachabilityAnalysisDynamicPolynomialsExt
+                                               :_kron_pow_symbolic, :kron_pow)
     ignores_all_qualified_accesses_are_public = (:GIR05, :Slice, :_DEF_MINABSTOL, :_default_sampler,
                                                  :GLOBAL_RNG, :value, :taylor_expmap_remainder,
                                                  :taylor_expmap_truncation,
@@ -95,7 +97,7 @@ import Aqua, ExplicitImports
                                    # due to reexporting TaylorIntegration:
                                    :TaylorIntegration, :Taylor1, :get_numvars, :variables,
                                    :variables!)
-    ignores_no_stale_explicit_imports = (:AbstractODEScheme, Symbol("@polyvar"))
+    ignores_no_stale_explicit_imports = (:AbstractODEScheme,)
     ExplicitImports.test_explicit_imports(ReachabilityAnalysis;
                                           all_explicit_imports_are_public=(ignore=ignores_all_explicit_imports_are_public,),
                                           all_qualified_accesses_are_public=(ignore=ignores_all_qualified_accesses_are_public,),
