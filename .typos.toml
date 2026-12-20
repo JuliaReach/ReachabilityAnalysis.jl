@@ -8,6 +8,7 @@ ND = "ND"
 GIR = "GIR"
 Ein = "Ein"
 normale = "normale"
+hom = "hom"
 # `indexin` is a function name
 indexin = "indexin"
 
