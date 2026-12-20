@@ -14,7 +14,7 @@ using LinearAlgebra: mul!
 using MathematicalSystems: AbstractDiscreteSystem, IVP, initial_state, inputset,
                            state_matrix, statedim, stateset
 using Parameters: @unpack
-using Requires: @require
+using ReachabilityBase.Require: require
 using SparseArrays: sparse
 
 import ..ReachabilityAnalysis: post, numtype, rsetrep, setrep, step_size
@@ -23,8 +23,6 @@ include("LGG09.jl")
 include("post.jl")
 include("reach_homog.jl")
 include("reach_inhomog.jl")
-
-include("init.jl")
 
 export LGG09
 

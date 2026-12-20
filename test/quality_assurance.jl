@@ -20,7 +20,10 @@ import Aqua, ExplicitImports
                                                :DTMAX_SIM_DEFAULT, :_get_tspan, :_solve_ensemble,
                                                :inplace_field!, :outofplace_field,
                                                # ReachabilityAnalysisExpokitExt
-                                               :_exp_pade)
+                                               :_exp_pade,
+                                               # ReachabilityAnalysisExponentialUtilitiesExt
+                                               :_orbit_krylov!, :_phiv, :reach_homog_krylov_LGG09!,
+                                               :reach_inhomog_krylov_LGG09!)
     ignores_all_qualified_accesses_are_public = (:GIR05, :Slice, :_DEF_MINABSTOL, :_default_sampler,
                                                  :GLOBAL_RNG, :value, :taylor_expmap_remainder,
                                                  :taylor_expmap_truncation,
