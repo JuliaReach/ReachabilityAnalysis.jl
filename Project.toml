@@ -24,15 +24,18 @@ TaylorModels = "314ce334-5f6e-57ae-acf6-00b6e903104a"
 TaylorSeries = "6aa5eb33-94cf-58f4-a9d0-e4b2c4fc25ea"
 
 [weakdeps]
+DynamicPolynomials = "7c1d4256-1411-5781-91ec-d7bc3513ac07"
 Expokit = "a1e7a1ef-7a5d-5822-a38c-be74e1bb89f4"
 ExponentialUtilities = "d4d017d3-3776-5f7e-afef-a10c40355c18"
 Flowstar = "a8054ddd-9dca-4d20-8ffe-ae96ec1541f1"
 JuMP = "4076af6c-e467-56ae-b986-b466b2749572"
+MultivariatePolynomials = "102ac46a-7ee4-5c85-9060-abc95bfdeaa3"
 OrdinaryDiffEq = "1dea7af3-3e70-54e6-95c3-0bf5283fa5ed"
 RecipesBase = "3cdcf5f2-1ef4-517c-9805-6587b60abb01"
 Symbolics = "0c5d862f-8b57-4792-8d23-62f2024744c7"
 
 [extensions]
+ReachabilityAnalysisDynamicPolynomialsExt = ["DynamicPolynomials", "MultivariatePolynomials"]
 ReachabilityAnalysisExpokitExt = "Expokit"
 ReachabilityAnalysisExponentialUtilitiesExt = "ExponentialUtilities"
 ReachabilityAnalysisFlowstarExt = "Flowstar"
@@ -44,6 +47,7 @@ ReachabilityAnalysisFlowstarSymbolicsExt = ["Flowstar", "Symbolics"]
 [compat]
 CarlemanLinearization = "0.4.3"
 CommonSolve = "0.2"
+DynamicPolynomials = "0.6 - 0.7"
 Expokit = "0.2"
 ExponentialUtilities = "1"
 Flowstar = "0.3"
@@ -55,6 +59,7 @@ JuMP = "0.21 - 0.23, 1"
 LazySets = "7.1"
 LinearAlgebra = "<0.0.1, 1.6"
 MathematicalSystems = "0.14.6"
+MultivariatePolynomials = "0.5 - 0.6"
 OrdinaryDiffEq = "6 - 7"
 Parameters = "0.10 - 0.13"
 Random = "<0.0.1, 1.6"

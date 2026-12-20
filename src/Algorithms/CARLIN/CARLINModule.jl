@@ -19,7 +19,7 @@ using MathematicalSystems: AbstractContinuousSystem, BlackBoxContinuousSystem,
                            IVP, LinearContinuousSystem, initial_state, system
 using Parameters: @unpack
 using ReachabilityBase.Arrays: SingleEntryVector
-using ReachabilityBase.Require: @required
+using ReachabilityBase.Require: @required, require
 using Requires: @require
 
 import ..ReachabilityAnalysis: post
