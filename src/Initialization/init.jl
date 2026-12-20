@@ -29,7 +29,7 @@ using ReachabilityBase.Arrays: projection_matrix, SingleEntryVector,
                                isinvertible, samedir
 using ReachabilityBase.Commutative: @commutative
 using ReachabilityBase.Comparison: _leq, _geq
-using ReachabilityBase.Require: @required, require
+using ReachabilityBase.Require: require
 using LazySets.Approximations: AbstractDirections
 using LazySets: indexvector, linear_map!
 
@@ -110,15 +110,3 @@ const CLCPDS = ConstrainedLinearControlParametricDiscreteSystem
 
 const VecOrTuple = Union{<:AbstractVector{Int},NTuple{D,Int}} where {D}
 const VecOrTupleOrInt = Union{<:AbstractVector{Int},NTuple{D,Int},Int} where {D}
-
-# ======================
-# Optional dependencies
-# ======================
-
-using Requires: @require
-
-function __init__()
-    # tools for symbolic computation
-    #@require ModelingToolkit = "961ee093-0014-501f-94e3-6117800e7a78" include("init_ModelingToolkit.jl")
-    @require Symbolics = "0c5d862f-8b57-4792-8d23-62f2024744c7" include("init_Symbolics.jl")
-end

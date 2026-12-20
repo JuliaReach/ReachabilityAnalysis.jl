@@ -19,8 +19,7 @@ using MathematicalSystems: AbstractContinuousSystem, BlackBoxContinuousSystem,
                            IVP, LinearContinuousSystem, initial_state, system
 using Parameters: @unpack
 using ReachabilityBase.Arrays: SingleEntryVector
-using ReachabilityBase.Require: @required, require
-using Requires: @require
+using ReachabilityBase.Require: require
 
 import ..ReachabilityAnalysis: post
 import CarlemanLinearization: lift_vector
@@ -30,8 +29,6 @@ include("CARLIN.jl")
 include("kronecker.jl")
 include("post.jl")
 include("reach.jl")
-
-include("init.jl")
 
 export CARLIN,
        CanonicalQuadraticForm
