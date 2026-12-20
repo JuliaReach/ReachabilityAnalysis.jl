@@ -460,11 +460,17 @@ function _Eplus(A::SparseMatrixCSC{N,D}, X0::LazySet{N}, δt; m=min(30, size(A, 
     if all(iszero, v)
         Pv = zeros(n)
     else
-        require(@__MODULE__, :ExponentialUtilities)
         Aabs = abs.(A)
         Pv = _phiv(Aabs, v, 1, δt; m, tol)
     end
     return Hyperrectangle(zeros(n), Pv)
+end
+
+# see ReachabilityAnalysisExponentialUtilitiesExt.jl
+function _phiv(A, b, NSTEPS, dt; kwargs...)
+    mod = Base.get_extension(parentmodule(@__MODULE__), :ReachabilityAnalysisExponentialUtilitiesExt)
+    require(mod, :ExponentialUtilities; fun_name="_phiv")
+    return error()
 end
 
 # ---------------
@@ -476,15 +482,5 @@ function elementwise_abs(A::SparseMatrixCSC)
     return SparseMatrixCSC(A.m, A.n, A.colptr, A.rowval, abs.(nonzeros(A)))
 end
 elementwise_abs(A::IdentityMultiple) = IdentityMultiple(abs(A.M.λ), size(A, 1))
-
-# =====================
-# Optional dependencies
-# =====================
-
-using Requires: @require
-
-function __init__()
-    @require ExponentialUtilities = "d4d017d3-3776-5f7e-afef-a10c40355c18" include("init_ExponentialUtilities.jl")
-end
 
 end  # module

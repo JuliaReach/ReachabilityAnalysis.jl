@@ -15,14 +15,12 @@ using MathematicalSystems: AbstractContinuousSystem, AbstractInput, IVP,
                            stateset
 using Parameters: @unpack
 using ReachabilityBase.Arrays: vector_type
-using Requires: @require
+using ReachabilityBase.Require: require
 
 import ..ReachabilityAnalysis: post, numtype, setrep, step_size, rsetrep
 
 include("ORBIT.jl")
 include("post.jl")
-
-include("init.jl")
 
 export ORBIT
 

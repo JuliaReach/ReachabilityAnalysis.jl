@@ -131,58 +131,45 @@ end
 # Functionality that requires ExponentialUtilities.jl
 # ------------------------------------------------------------
 
-function load_krylov_LGG09_homog()
-    return quote
-        """
-            reach_homog_krylov_LGG09!(out, Ω₀::LazySet, Aᵀδ::AbstractMatrix,
-                                      ℓ::AbstractVector, NSTEPS;
-                                      hermitian=false, m=min(30, size(Aᵀδ, 1)), tol=1e-7)
+# see ReachabilityAnalysisExponentialUtilitiesExt.jl
+"""
+    reach_homog_krylov_LGG09!(out, Ω₀::LazySet, Aᵀδ::AbstractMatrix,
+                              ℓ::AbstractVector, NSTEPS;
+                              hermitian=false, m=min(30, size(Aᵀδ, 1)), tol=1e-7)
 
-        ### Algorithm
+### Algorithm
 
-        We compute the sequence:
+We compute the sequence:
 
-        ```math
-            ρ(ℓ, Ω₀), ρ(ℓ, Φ Ω₀), ρ(ℓ, Φ^2 Ω₀), ρ(ℓ, Φ^3 Ω₀), ...
-        ```
+```math
+    ρ(ℓ, Ω₀), ρ(ℓ, Φ Ω₀), ρ(ℓ, Φ^2 Ω₀), ρ(ℓ, Φ^3 Ω₀), ...
+```
 
-        Using Krylov subspace approximations to compute the action of Φ := exp(Aδ) over
-        the direction ℓ.
+Using Krylov subspace approximations to compute the action of Φ := exp(Aδ) over
+the direction ℓ.
 
-        The method is (see [BogomolovFFVPS18](@cite)):
+The method is (see [BogomolovFFVPS18](@cite)):
 
-        ```julia
-        out[1] <- ρ(ℓ, Ω₀)
+```julia
+out[1] <- ρ(ℓ, Ω₀)
 
-        out[2] <- ρ(ℓ, Φ Ω₀) = ρ(Φᵀ ℓ, Ω₀)
+out[2] <- ρ(ℓ, Φ Ω₀) = ρ(Φᵀ ℓ, Ω₀)
 
-        out[3] <- ρ(ℓ, Φ^2 Ω₀) = ρ((Φᵀ)^2 ℓ, Ω₀)
+out[3] <- ρ(ℓ, Φ^2 Ω₀) = ρ((Φᵀ)^2 ℓ, Ω₀)
 
-        out[4] <- ρ(ℓ, Φ^3 Ω₀) = ρ((Φᵀ)^3 ℓ, Ω₀)
-        ```
-         and so on.
-        """
-        function reach_homog_krylov_LGG09!(out, Ω₀::LazySet, Aᵀδ::AbstractMatrix,
-                                           ℓ::AbstractVector, NSTEPS;
-                                           hermitian=false, m=min(30, size(Aᵀδ, 1)), tol=1e-7)
+out[4] <- ρ(ℓ, Φ^3 Ω₀) = ρ((Φᵀ)^3 ℓ, Ω₀)
+```
+and so on.
 
-            # initialization of the krylov subspace
-            TA, Tb = eltype(Aᵀδ), eltype(ℓ)
-            T = promote_type(TA, Tb)
-            Ks = KrylovSubspace{T,real(T)}(length(ℓ), m)
-            arnoldi!(Ks, Aᵀδ, ℓ; m=m, ishermitian=hermitian, tol=tol)
+### Notes
 
-            # rᵢ stores is the cache for each vector: (Φᵀ)^i ℓ
-            rᵢ = deepcopy(ℓ)
-
-            @inbounds for i in 1:NSTEPS
-                out[i] = ρ(rᵢ, Ω₀)
-                expv!(rᵢ, i * 1.0, Ks)
-            end
-            return out
-        end
-    end
-end  # quote / load_krylov_LGG09_homog()
+This function requires to load the package `ExponentialUtilities.jl`.
+"""
+function reach_homog_krylov_LGG09!(out, Ω₀, Aᵀδ, ℓ, NSTEPS; kwargs...)
+    mod = Base.get_extension(parentmodule(@__MODULE__), :ReachabilityAnalysisExponentialUtilitiesExt)
+    require(mod, :ExponentialUtilities; fun_name="reach_homog_krylov_LGG09!")
+    return error()
+end
 
 # ------------------------------------------------------------
 # Methods using eigenvalues of the transition matrix
