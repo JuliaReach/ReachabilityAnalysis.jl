@@ -67,12 +67,18 @@ function solve(ivp::IVP{<:AbstractContinuousSystem_}, args...; kwargs...)
     got_ensemble = get(kwargs, :ensemble, false)
     dict = Dict{Symbol,Any}(:ensemble => nothing)
     if got_ensemble
-        @required OrdinaryDiffEq
         ensemble_sol = _solve_ensemble(ivp, args...; kwargs...)
         dict[:ensemble] = ensemble_sol
     end
 
     return _solve_return(ivp, F, cpost, dict, args...; kwargs...)
+end
+
+# ensemble simulations; see ReachabilityAnalysisOrdinaryDiffEqExt.jl
+function _solve_ensemble(ivp, args...; kwargs...)
+    mod = Base.get_extension(@__MODULE__, :ReachabilityAnalysisOrdinaryDiffEqExt)
+    require(mod, :OrdinaryDiffEq; fun_name="solve", explanation="with `ensemble=true`")
+    return error()
 end
 
 # wrap the flowpipe and algorithm in a solution structure

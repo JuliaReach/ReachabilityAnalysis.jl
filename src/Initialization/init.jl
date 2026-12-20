@@ -29,7 +29,7 @@ using ReachabilityBase.Arrays: projection_matrix, SingleEntryVector,
                                isinvertible, samedir
 using ReachabilityBase.Commutative: @commutative
 using ReachabilityBase.Comparison: _leq, _geq
-using ReachabilityBase.Require: @required
+using ReachabilityBase.Require: @required, require
 using LazySets.Approximations: AbstractDirections
 using LazySets: indexvector, linear_map!
 
@@ -118,9 +118,6 @@ const VecOrTupleOrInt = Union{<:AbstractVector{Int},NTuple{D,Int},Int} where {D}
 using Requires: @require
 
 function __init__()
-    # numerical differential equations suite
-    @require OrdinaryDiffEq = "1dea7af3-3e70-54e6-95c3-0bf5283fa5ed" include("init_OrdinaryDiffEq.jl")
-
     # sparse dynamic representation of multivariate polynomials
     @require DynamicPolynomials = "7c1d4256-1411-5781-91ec-d7bc3513ac07" include("init_DynamicPolynomials.jl")
 
