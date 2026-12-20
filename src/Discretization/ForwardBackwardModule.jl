@@ -13,8 +13,6 @@ using MathematicalSystems: ConstrainedLinearContinuousSystem,
                            IdentityMultiple, initial_state, inputset,
                            state_matrix, stateset
 using LazySets: LazySets, LazySet, ZeroSet, dim, ρ, σ, ⊕
-using Parameters: @unpack
-using Requires: @require
 using Reexport: @reexport
 
 export ForwardBackward
@@ -123,6 +121,9 @@ end
 
 # struct to hold the set obtained with ForwardBackward discretization
 # obs: OT is normally a MOI.AbstractOptimizer
+#
+# NOTE: the support function `ρ(d, ::ContCH)` is defined in ReachabilityAnalysisJuMPExt.jl;
+# a helper method with a hint to load JuMP should be added if LazySets ever removes JuMP
 mutable struct ContCH{N,MT,ST,UT,EPT,EMT,EST,OT} <: LazySet{N}
     δ::N
     Φᵀ::MT
@@ -172,42 +173,6 @@ function ω(λ, d, Φᵀ, X0, U, Eψ, δ, e⁺, e⁻)
     aux1nh = λ * δ * ρ(d, U) + λ^2 * ρ(d, Eψ)
     aux2 = sum(min(λ * e⁺[i], (1 - λ) * e⁻[i]) * abs(d[i]) for i in eachindex(d))
     return aux1h + aux1nh + aux2
-end
-
-function load_forwardbackward_discretization()
-    return quote
-        import .JuMP
-        using .JuMP: Model, set_silent, register, optimize!, objective_value
-
-        function LazySets.ρ(d::AbstractVector, X::ContCH)
-            @unpack δ, Φᵀ, X0, U, E⁺, E⁻, Eψ, solver = X
-
-            !has_solver(X) && throw(ArgumentError("the optimization solver should be specified"))
-
-            model = Model(typeof(get_solver(X)))
-            set_silent(model)
-
-            JuMP.@variable(model, 0 <= λ <= 1)
-
-            E⁺ = _get_e(d, E⁺)
-            E⁻ = _get_e(d, E⁻)
-
-            _ω(λ) = ω(λ, d, Φᵀ, X0, U, Eψ, δ, E⁺, E⁻)
-            register(model, :_ω, 1, _ω; autodiff=true)
-
-            JuMP.@NLobjective(model, Max, _ω(λ))
-            optimize!(model)
-            return objective_value(model)
-        end
-    end # end quote
-end # end load_forwardbackward_discretization
-
-# ======================
-# Optional dependencies
-# ======================
-
-function __init__()
-    @require JuMP = "4076af6c-e467-56ae-b986-b466b2749572" eval(load_forwardbackward_discretization())
 end
 
 end  # module
