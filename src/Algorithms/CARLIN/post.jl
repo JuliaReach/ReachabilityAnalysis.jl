@@ -27,7 +27,8 @@ canonical_form(s::CanonicalQuadraticForm) = s.F1, s.F2
 
 # TODO generalize to AbstractContinuousSystem using vector_field
 function canonical_form(s::BlackBoxContinuousSystem)
-    @required Symbolics
+    mod = Base.get_extension(parentmodule(@__MODULE__), :ReachabilityAnalysisSymbolicsExt)
+    require(mod, :Symbolics; fun_name="canonical_form")
     return f = s.f
     # differentiate
 end

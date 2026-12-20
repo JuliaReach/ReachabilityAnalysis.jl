@@ -1,19 +1,20 @@
 module ReachabilityAnalysisFlowstarSymbolicsExt
 
 import ReachabilityAnalysis.FLOWSTARModule
-import Flowstar, Symbolics
 using Flowstar: FlowstarSetting, ContinuousReachModel
 import IntervalArithmetic as IA
 using IntervalBoxes: IntervalBox
 using LazySets: Hyperrectangle, LazySet, overapproximate
-using MathematicalSystems: initial_state, statedim, system
+using MathematicalSystems: BlackBoxContinuousSystem, initial_state, mapping,
+                           statedim, system
+using Symbolics: Num, @variables
 
 function FLOWSTARModule._extract_model(ivp, step_size::Number, T, order, remainder_estimation,
                                        precondition, cutoff, precision, verbose, scheme)
     s, n = system(ivp), statedim(ivp)
 
     # vector field in string form
-    fstr = convert(Vector{Tuple{String,String}}, s)
+    fstr = _vector_field_strings(s)
 
     # initial set
     X0 = initial_state(ivp)
@@ -49,6 +50,27 @@ function FLOWSTARModule._extract_model(ivp, step_size::Number, T, order, remaind
                               verbose; gen_plots)
 
     return ContinuousReachModel(states, params, setting, scheme, eom, dom)
+end
+
+# convert the vector field of a black-box system to a vector of pairs `("xi", "rhs_i")` of strings
+function _vector_field_strings(s::BlackBoxContinuousSystem; params=[], t=nothing)
+    n = statedim(s)
+    f! = mapping(s)
+
+    # get right-hand side symbolic expression then turn it into a vector of strings
+    @variables x[1:n]
+    dx = Vector{Num}(undef, n)
+    f!(dx, x, params, t)
+    rhs = string.(dx)
+
+    # make implicit times operators explicit, eg. 2x into 2*x
+    rhs = string.(Meta.parse.(rhs))
+
+    # remove square brackets, eg. turning x[1] into x1
+    pat = ["x[$i]" => "x$i" for i in 1:n]
+    rhs = [replace(fi, pat...) for fi in rhs]
+
+    return [("x$i", rhs[i]) for i in 1:n]
 end
 
 end  # module

@@ -16,7 +16,6 @@ Parameters = "d96e819e-fc66-5662-9728-84c9c7592b0a"
 Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
 ReachabilityBase = "379f33d0-9447-4353-bd03-d664070e549f"
 Reexport = "189a3867-3050-52da-a836-e630ba90ab69"
-Requires = "ae029012-a4dd-5104-9daa-d747884805df"
 SparseArrays = "2f01184e-e22b-5df5-ae63-d93ebab69eaf"
 StaticArrays = "90137ffa-7385-5640-81b9-e52037218182"
 TaylorIntegration = "92b13dbe-c966-51a2-8445-caca9f8a7d42"
@@ -42,6 +41,7 @@ ReachabilityAnalysisFlowstarExt = "Flowstar"
 ReachabilityAnalysisJuMPExt = "JuMP"
 ReachabilityAnalysisOrdinaryDiffEqExt = "OrdinaryDiffEq"
 ReachabilityAnalysisRecipesBaseExt = ["LazySets", "RecipesBase"]
+ReachabilityAnalysisSymbolicsExt = "Symbolics"
 ReachabilityAnalysisFlowstarSymbolicsExt = ["Flowstar", "Symbolics"]
 
 [compat]
@@ -66,7 +66,6 @@ Random = "<0.0.1, 1.6"
 ReachabilityBase = "0.3.1 - 0.4"
 RecipesBase = "0.6 - 0.8, 1"
 Reexport = "0.2, 1"
-Requires = "0.5, 1"
 SparseArrays = "<0.0.1, 1.6"
 StaticArrays = "0.12, 1"
 Symbolics = "4 - 7"

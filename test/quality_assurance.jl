@@ -27,7 +27,13 @@ import Aqua, ExplicitImports
                                                # ReachabilityAnalysisJuMPExt
                                                :ContCH, :_get_e, :get_solver, :has_solver, :ω,
                                                # ReachabilityAnalysisDynamicPolynomialsExt
-                                               :_kron_pow_symbolic, :kron_pow)
+                                               :_kron_pow_symbolic, :kron_pow,
+                                               # ReachabilityAnalysisSymbolicsExt
+                                               :AbstractRangeEnclosureMethod,
+                                               :IntervalArithmeticEnclosure, :VectorField,
+                                               :_enclose_hessian, :_hessian_expression,
+                                               :_hessian_function, :_jacobian_expression,
+                                               :_jacobian_function, :_linearize, :field)
     ignores_all_qualified_accesses_are_public = (:GIR05, :Slice, :_DEF_MINABSTOL, :_default_sampler,
                                                  :GLOBAL_RNG, :value, :taylor_expmap_remainder,
                                                  :taylor_expmap_truncation,
