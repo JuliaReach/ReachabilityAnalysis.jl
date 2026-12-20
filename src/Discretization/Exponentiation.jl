@@ -182,16 +182,15 @@ _exp(A::AbstractMatrix, ::LazyExpAlg) = SparseMatrixExp(A)
 # pade approximants (requires Expokit.jl)
 _exp(::AbstractMatrix, ::PadeExpAlg) = throw(ArgumentError("algorithm requires a sparse matrix"))
 
-function _exp(A::SparseMatrixCSC, ::PadeExpAlg)
-    require(@__MODULE__, :Expokit)
-    return _exp_pade(A)
-end
+_exp(A::SparseMatrixCSC, ::PadeExpAlg) = _exp_pade(A)
 
-function load_expokit_pade()
-    return quote
-        _exp_pade(A::SparseMatrixCSC) = Expokit.padm(A)
-    end
-end  # quote / load_expokit_pade
+# see ReachabilityAnalysisExpokitExt.jl
+# (the untyped `A` makes the method in the extension more specific)
+function _exp_pade(A)
+    mod = Base.get_extension(parentmodule(@__MODULE__), :ReachabilityAnalysisExpokitExt)
+    require(mod, :Expokit; fun_name="_exp", explanation="with `PadeExpAlg`")
+    return error()
+end
 
 function _exp(A::AbstractIntervalMatrix, δ, alg::IntervalExpAlg)
     return exp_overapproximation(A, δ, alg.order)
@@ -485,7 +484,6 @@ elementwise_abs(A::IdentityMultiple) = IdentityMultiple(abs(A.M.λ), size(A, 1))
 using Requires: @require
 
 function __init__()
-    @require Expokit = "a1e7a1ef-7a5d-5822-a38c-be74e1bb89f4" eval(load_expokit_pade())
     @require ExponentialUtilities = "d4d017d3-3776-5f7e-afef-a10c40355c18" include("init_ExponentialUtilities.jl")
 end
 

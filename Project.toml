@@ -24,12 +24,14 @@ TaylorModels = "314ce334-5f6e-57ae-acf6-00b6e903104a"
 TaylorSeries = "6aa5eb33-94cf-58f4-a9d0-e4b2c4fc25ea"
 
 [weakdeps]
+Expokit = "a1e7a1ef-7a5d-5822-a38c-be74e1bb89f4"
 Flowstar = "a8054ddd-9dca-4d20-8ffe-ae96ec1541f1"
 OrdinaryDiffEq = "1dea7af3-3e70-54e6-95c3-0bf5283fa5ed"
 RecipesBase = "3cdcf5f2-1ef4-517c-9805-6587b60abb01"
 Symbolics = "0c5d862f-8b57-4792-8d23-62f2024744c7"
 
 [extensions]
+ReachabilityAnalysisExpokitExt = "Expokit"
 ReachabilityAnalysisFlowstarExt = "Flowstar"
 ReachabilityAnalysisOrdinaryDiffEqExt = "OrdinaryDiffEq"
 ReachabilityAnalysisRecipesBaseExt = ["LazySets", "RecipesBase"]
@@ -38,6 +40,7 @@ ReachabilityAnalysisFlowstarSymbolicsExt = ["Flowstar", "Symbolics"]
 [compat]
 CarlemanLinearization = "0.4.3"
 CommonSolve = "0.2"
+Expokit = "0.2"
 Flowstar = "0.3"
 HybridSystems = "0.4"
 IntervalArithmetic = "1"
