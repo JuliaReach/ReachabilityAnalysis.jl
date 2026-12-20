@@ -14,7 +14,11 @@ import Aqua, ExplicitImports
                                                :correction_hull, :input_correction,
                                                :AbstractODEScheme, :AbstractPreconditioner,
                                                :AbstractTMOrder, :GIR05, :Slice, :_DEF_MINABSTOL,
-                                               :default_space)
+                                               :default_space,
+                                               # package extensions
+                                               # ReachabilityAnalysisOrdinaryDiffEqExt
+                                               :DTMAX_SIM_DEFAULT, :_get_tspan, :_solve_ensemble,
+                                               :inplace_field!, :outofplace_field)
     ignores_all_qualified_accesses_are_public = (:GIR05, :Slice, :_DEF_MINABSTOL, :_default_sampler,
                                                  :GLOBAL_RNG, :value, :taylor_expmap_remainder,
                                                  :taylor_expmap_truncation,

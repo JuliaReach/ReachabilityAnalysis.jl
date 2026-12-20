@@ -1,6 +1,18 @@
-import .OrdinaryDiffEq as ODE
-import .OrdinaryDiffEq.SciMLBase as SMLB
+module ReachabilityAnalysisOrdinaryDiffEqExt
+
+import ReachabilityAnalysis: _solve_ensemble
+using ReachabilityAnalysis: inplace_field!, outofplace_field, _get_tspan, tstart, tend,
+                            DTMAX_SIM_DEFAULT
+import OrdinaryDiffEq as ODE
+import OrdinaryDiffEq.SciMLBase as SMLB
 import Random
+import MathematicalSystems
+using MathematicalSystems: IVP, system, initial_state, stateset
+using HybridSystems: AbstractHybridSystem, mode, out_transitions, guard, resetmap, target,
+                     states
+import LazySets
+using LazySets: LazySet, sample
+using IntervalArithmetic.Symbols: (..)
 
 const DEFAULT_TRAJECTORIES = 10
 
@@ -286,3 +298,5 @@ function _merge_trajectory_chain(trajectory_chain)
     end
     return prefix
 end
+
+end  # module
