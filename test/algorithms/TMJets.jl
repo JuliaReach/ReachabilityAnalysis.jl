@@ -90,3 +90,18 @@ alg = TMJets(abstol=1e-10, orderT=10, orderQ=2)
 sol = solve(P, T=7.0, alg=alg)
 @test set(sol[1]) isa Hyperrectangle # check default set representation
 =#
+
+@testset "TMJets initialization of Cartesian products" begin
+    using ReachabilityAnalysis.TMJetsModule: _initialize
+
+    # product of hyperrectangles
+    X0 = BallInf(zeros(1), 1.0) × BallInf(ones(1), 1.0)
+    X = _initialize(X0, 2, 8)
+    @test length(X) == 2 && IA.isequal_interval(X[1], IA.interval(-1, 1)) &&
+          IA.isequal_interval(X[2], IA.interval(0, 2))
+
+    # product of a zonotope with structured generators and an interval
+    X0 = Zonotope([0.0], [1.0 0.5 0.5 0.0]) × Interval(0, 1)
+    X = _initialize(X0, 2, 8)
+    @test length(X) == 2
+end

@@ -1,8 +1,8 @@
 module CorrectionHullMatrixZonotopeModule
 
 using LazySets: LazySets, ExponentialMap, MatrixZonotope, MatrixZonotopeExp,
-                SparsePolynomialZonotope, AbstractZonotope, Zonotope,
-                dim, minkowski_sum, overapproximate,
+                MinkowskiSum, SparsePolynomialZonotope, AbstractZonotope,
+                Zonotope, dim, minkowski_sum, overapproximate,
                 remove_redundant_generators, scale, scale!, ⊞
 using Reexport: @reexport
 using MathematicalSystems: IVP, LinearParametricContinuousSystem,

@@ -2,7 +2,7 @@ module Overapproximate
 
 using LazySets: LazySets, AbstractHyperrectangle, AbstractPolytope,
                 AbstractZonotope, HPolytope, HalfSpace, Hyperrectangle, LazySet,
-                LinearMap, Zonotope, box_approximation, center,
+                Interval, LinearMap, Zonotope, box_approximation, center,
                 constraints_list, dim, genmat, linear_map, matrix, ngens, order,
                 overapproximate, set
 using IntervalBoxes: IntervalBox
