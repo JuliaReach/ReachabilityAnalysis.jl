@@ -7,7 +7,9 @@ using Flowstar: AbstractPreconditioner, AbstractTMOrder, FixedTMOrder,
                 FlowstarContinuousSolution, NonPolyODEScheme, QRPreconditioner
 import IntervalArithmetic as IA
 
-function FLOWSTARModule._FLOWSTAR(; δ::Union{Float64,Nothing}=nothing,
+# first argument is only used for making this method more specific
+function FLOWSTARModule._FLOWSTAR(::Nothing;
+                                  δ::Union{Float64,Nothing}=nothing,
                                   step_size::Union{Float64,IA.Interval{Float64},Nothing}=nothing,
                                   remainder_estimation=1e-4,
                                   cutoff::Float64=1e-20,

@@ -99,7 +99,8 @@ LazyClustering(; convex::Bool=true) = LazyClustering(missing, Val(convex))
 function LazyClustering(nchunks::Int; convex::Bool=true)
     return LazyClustering{Int,typeof(Val(convex))}(nchunks, Val(convex))
 end
-function LazyClustering(partition::VT) where {VT<:AbstractVector{<:AbstractVector{Int}}}
+function LazyClustering(partition::VT;
+                        convex::Bool=true) where {VT<:AbstractVector{<:AbstractVector{Int}}}
     return LazyClustering{VT,typeof(Val(convex))}(partition, Val(convex))
 end
 

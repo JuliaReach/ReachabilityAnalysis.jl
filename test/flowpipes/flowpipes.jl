@@ -123,6 +123,13 @@ end
     δ = 0.1
     F1 = Flowpipe([ReachSet(X, (0 .. δ) + k * δ) for k in 0:10])
 
+    # lazy clustering with a given partition
+    C = cluster(F1, 8:10, LazyClustering([[1, 2], [3]]))
+    @test length(C) == 2 && all(Ci -> Ci isa ReachSet, C)
+    @test tstart(C[1]) ≈ tstart(F1[8]) && tend(C[1]) ≈ tend(F1[9])
+    C = cluster(F1, 8:10, LazyClustering([[1, 2], [3]]; convex=false))
+    @test length(C) == 2 && C[1] == view(F1, 8:9) && C[2] == view(F1, 10:10)
+
     #= TODO requires LazySets#2157
     N = eltype(X)
     U1 = cluster(F1, 8:10, UnionClustering())

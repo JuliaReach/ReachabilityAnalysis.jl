@@ -10,14 +10,13 @@ struct FLOWSTAR{ST,OT,PT,IT} <: AbstractContinuousPost
 end
 
 function FLOWSTAR(; kwargs...)
-    mod = Base.get_extension(@__MODULE__, :ReachabilityAnalysisFlowstarExt)
-    require(mod, :Flowstar; fun_name="FLOWSTAR")
-    return _FLOWSTAR(; kwargs...)
+    return _FLOWSTAR(nothing; kwargs...)
 end
 
-# two-step function because of kwargs specificity
+# two-step function because of kwargs specificity: the first argument is only
+# used to make the method in the package extension more specific
 # see ReachabilityAnalysisFlowstarExt.jl
-function _FLOWSTAR(dummy)
+function _FLOWSTAR(dummy; kwargs...)
     mod = Base.get_extension(@__MODULE__, :ReachabilityAnalysisFlowstarExt)
     require(mod, :Flowstar; fun_name="FLOWSTAR")
     return error()
