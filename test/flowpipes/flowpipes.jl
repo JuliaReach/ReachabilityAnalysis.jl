@@ -92,6 +92,17 @@ end
     @test setrep(fp) == Singleton{Float64,Vector{Float64}}
 end
 
+@testset "Mapped flowpipe" begin
+    R1 = ReachSet(BallInf(zeros(3), 1.0), 0 .. 1)
+    R2 = ReachSet(BallInf(ones(3), 1.0), 1 .. 2)
+    fp = ShiftedFlowpipe(Flowpipe([R1, R2]), 1.0)
+    # lazy projection of a flowpipe without a specialized method
+    mfp = Projection(fp, (1, 3))
+    @test mfp isa MappedFlowpipe
+    @test mfp.F === fp
+    @test mfp.func.A == [1.0 0 0; 0 0 1]
+end
+
 @testset "Hybrid flowpipe time evaluation" begin
     X = Interval(0 .. 1)
     δ = 0.1

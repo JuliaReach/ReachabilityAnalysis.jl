@@ -46,8 +46,8 @@ function LazySets.ρ(d::AbstractVector, R::SubArray{<:AbstractLazyReachSet})
 end
 
 LazySets.σ(d::AbstractVector, R::AbstractLazyReachSet) = σ(d, set(R))
-LazySets.σ(d::AbstractVector, R::Vector{<:AbstractLazyReachSet}) = _σ_vec(d, Rvec)
-LazySets.σ(d::AbstractVector, R::SubArray{<:AbstractLazyReachSet}) = _σ_vec(d, Rvec)
+LazySets.σ(d::AbstractVector, R::Vector{<:AbstractLazyReachSet}) = _σ_vec(d, R)
+LazySets.σ(d::AbstractVector, R::SubArray{<:AbstractLazyReachSet}) = _σ_vec(d, R)
 
 function _σ_vec(d, Rvec)
     σarray = map(Ri -> σ(d, set(Ri)), Rvec)
