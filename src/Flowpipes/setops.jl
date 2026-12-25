@@ -57,13 +57,13 @@ _reconvert(Ω0::Hyperrectangle{N,<:SVector,<:SVector}, static::Val{true}, dim::V
 
 # convert any Hyperrectangle to be represented with regular arrays
 function _reconvert(Ω0::Hyperrectangle, static::Val{false}, dim::Missing)
-    return Ω0 = Hyperrectangle(Vector(Ω0.center), Matrix(Ω0.radius); check_bounds=false)
+    return Hyperrectangle(Vector(Ω0.center), Vector(Ω0.radius); check_bounds=false)
 end
 
 # convert any Hyperrectangle to be represented with static arrays
 function _reconvert(Ω0::Hyperrectangle{N}, static::Val{true}, dim::Val{n}) where {N,n}
     #n = length(Ω0.center) # dimension
-    return Ω0 = Hyperrectangle(SVector{n,N}(Ω0.center), SVector{n,N}(Ω0.radius); check_bounds=false)
+    return Hyperrectangle(SVector{n,N}(Ω0.center), SVector{n,N}(Ω0.radius); check_bounds=false)
 end
 
 # no-op
@@ -104,7 +104,8 @@ function _reconvert(V::VPOLY{N,VN}, static::Val{true},
 end
 
 # dimension is missing
-function _reconvert(V::VPOLY{N,VN}, static::Val{true}, dim::Missing) where {N,VN<:AbstractVector{N}}
+function _reconvert(V::VPOLY{N,VN}, static::Val{true},
+                    dimension::Missing) where {N,VN<:AbstractVector{N}}
     return _reconvert(V, static, Val(dim(V)))
 end
 
