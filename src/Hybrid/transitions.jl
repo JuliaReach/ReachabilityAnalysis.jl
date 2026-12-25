@@ -461,7 +461,7 @@ end
 
 # the R = Id and W = 0
 function apply(tr::DiscreteTransition{<:IdentityMap,<:ZeroSet,GT,IT⁻,IT⁺},
-               X::AbstractVector{RT},
+               Rs::AbstractVector{RT},
                method::TemplateHullIntersection) where {N,
                                                         RT<:AbstractReachSet{N},
                                                         GT<:AbstractPolyhedron{N},
@@ -471,13 +471,13 @@ function apply(tr::DiscreteTransition{<:IdentityMap,<:ZeroSet,GT,IT⁻,IT⁺},
 
     # precompute L = G ∩ I⁻ ∩ I⁺
     success, L = _intersection(G, I⁻, I⁺, HRepIntersection())
-    !success && return EmptySet(dim(X))
+    !success && return EmptySet(dim(G))
 
-    m = length(X)
+    m = length(Rs)
     Y = Vector{HPolytope{N,Vector{N}}}(undef, m)
 
     for i in 1:m
-        Xi = set(X[i])
+        Xi = set(Rs[i])
 
         # concrete intersection of Xi ∩ L
         success, Qi = _intersection(Xi, L, HRepIntersection())
@@ -490,7 +490,7 @@ end
 # the R = Id and W = 0
 # and AbstractZonotope => use template directions for the intersection
 function apply(tr::DiscreteTransition{<:IdentityMap,<:ZeroSet,GT,IT⁻,IT⁺},
-               X::AbstractVector{RT},
+               Rs::AbstractVector{RT},
                method::TemplateHullIntersection) where {N,
                                                         ZT<:AbstractZonotope{N},
                                                         RT<:ReachSet{N,ZT},
@@ -501,14 +501,14 @@ function apply(tr::DiscreteTransition{<:IdentityMap,<:ZeroSet,GT,IT⁻,IT⁺},
 
     # precompute L = G ∩ I⁻ ∩ I⁺
     success, L = _intersection(G, I⁻, I⁺, HRepIntersection())
-    !success && return EmptySet(dim(X))
+    !success && return EmptySet(dim(G))
     L = HPolyhedron(L)
 
-    m = length(X)
+    m = length(Rs)
     Y = Vector{HPolytope{N,Vector{N}}}(undef, m)
 
     for i in 1:m
-        Xi = set(X[i])
+        Xi = set(Rs[i])
 
         # concrete intersection of Xi ∩ L
         Y[i] = _intersection(Xi, L, method)
