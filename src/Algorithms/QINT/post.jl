@@ -6,40 +6,45 @@ function reach_homog_QINT(alg::QINT{N}, ivp::IVP{<:AbstractContinuousSystem}, ts
     n == 1 || throw(ArgumentError("this algorithm applies to one-dimensional " *
                                   "systems, but this initial-value problem is $n-dimensional"))
 
-    @unpack Δ, δ, θ, maxiter, approx_model = alg
+    throw(ErrorException("this method is not implemented yet; use the keyword method " *
+                         "`reach_homog_QINT(; a, b, c, X0, T, Δ, δ, θ, maxiter)`"))
 
-    # normalize system to canonical form TODO
-    ivp_norm = _normalize(ivp)
-    Ω0 = initial_state(ivp_norm)
+    # sketch of the implementation:
 
-    # discretize system
-    #ivp_discr = discretize(ivp_norm, δ, approx_model)
-    #Φ = state_matrix(ivp_discr)[1, 1]
-    #Ω0 = initial_state(ivp_discr)
-    #X = stateset(ivp_discr)
+    #@unpack Δ, δ, θ, maxiter, approx_model = alg
 
-    # this algorithm requires Ω0 to be an interval
-    #Ω0 = overapproximate(Ω0, Interval)
+    ## normalize system to canonical form TODO
+    #ivp_norm = _normalize(ivp)
+    #Ω0 = initial_state(ivp_norm)
 
-    # true <=> there is no input, i.e. the system is of the form x' = Ax, x ∈ X
-    got_homogeneous = !hasinput(ivp_discr)
+    ## discretize system
+    ##ivp_discr = discretize(ivp_norm, δ, approx_model)
+    ##Φ = state_matrix(ivp_discr)[1, 1]
+    ##Ω0 = initial_state(ivp_discr)
+    ##X = stateset(ivp_discr)
 
-    # preallocate output flowpipe
-    #IT = typeof(Ω0)
-    #N = eltype(Ω0)
-    #F = Vector{ReachSet{N, IT}}(undef, NSTEPS)
+    ## this algorithm requires Ω0 to be an interval
+    ##Ω0 = overapproximate(Ω0, Interval)
 
-    if got_homogeneous
-        # TODO consider Δt0
-        F = reach_homog_QINT(; a=a, b=b, c=c, X0=Ω0, T=T, Δ=_TimeInterval(Δ), δ=δ, θ=θ,
-                             maxiter=maxiter)
-    else
-        error("not implemented yet")
-        #U = inputset(ivp_discr)
-        #@assert isa(U, LazySet)
-        #U = overapproximate(U, Interval) # TODO guarantee this on the discretization?
-        #reach_inhomog_INT!(F, Ω0, Φ, NSTEPS, δ, X, U, Δt0)
-    end
+    ## true <=> there is no input, i.e. the system is of the form x' = Ax, x ∈ X
+    #got_homogeneous = !hasinput(ivp_discr)
 
-    return F
+    ## preallocate output flowpipe
+    ##IT = typeof(Ω0)
+    ##N = eltype(Ω0)
+    ##F = Vector{ReachSet{N, IT}}(undef, NSTEPS)
+
+    #if got_homogeneous
+    #    # TODO consider Δt0
+    #    F = reach_homog_QINT(; a=a, b=b, c=c, X0=Ω0, T=T, Δ=_TimeInterval(Δ), δ=δ, θ=θ,
+    #                         maxiter=maxiter)
+    #else
+    #    error("not implemented yet")
+    #    #U = inputset(ivp_discr)
+    #    #@assert isa(U, LazySet)
+    #    #U = overapproximate(U, Interval) # TODO guarantee this on the discretization?
+    #    #reach_inhomog_INT!(F, Ω0, Φ, NSTEPS, δ, X, U, Δt0)
+    #end
+
+    #return F
 end

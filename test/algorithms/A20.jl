@@ -20,7 +20,7 @@ end
 
     # homogeneous problem
     ivp, tspan = exponential_1d()
-    @test_throws UndefVarError solve(ivp; tspan=tspan, alg=alg)
+    @test_throws ErrorException solve(ivp; tspan=tspan, alg=alg)
     # sol = solve(ivp; tspan=tspan, alg=alg)
     # @test sol.alg == alg
     # @test dim(sol) == 1
@@ -29,7 +29,7 @@ end
 
     # inhomogeneous problem
     ivp, tspan = projectile()
-    @test_throws UndefVarError solve(ivp; tspan=tspan, alg=alg)
+    @test_throws ErrorException solve(ivp; tspan=tspan, alg=alg)
     # sol = solve(ivp; tspan=tspan, alg=alg)
     # @test sol.alg == alg
     # @test dim(sol) == 4
