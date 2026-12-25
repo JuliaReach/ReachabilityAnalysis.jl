@@ -22,7 +22,7 @@ using ReachabilityAnalysis.ReachabilityBase.Arrays: SingleEntryVector
     # struct getters
     @test RA.step_size(alg) == 0.01
     @test RA.numtype(alg) == Float64
-    @test_throws MethodError setrep(alg)  # TODO fix this
+    @test setrep(alg) == HPolyhedron{N,VN}
     @test rsetrep(alg) == TemplateReachSet{N,VN,CustomDirections{N,VN},
                                            SubArray{N,1,Matrix{N},Tuple{Base.Slice{Base.OneTo{Int64}},Int64},true}}
 end
