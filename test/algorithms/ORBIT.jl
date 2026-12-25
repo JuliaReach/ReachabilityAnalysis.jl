@@ -75,7 +75,13 @@ end
     # nondeterministic inputs
     U = BallInf([0.1, 0.1], 0.0)
     prob = @ivp(x' = A * x + B * u, x(0) ∈ X0, u ∈ U, x ∈ X)
-    @test_broken solve(prob; tspan=(0.0, 3δ), alg=ORBIT(; δ=δ)) isa RA.ReachSolution  # TODO fix this
+    sol = solve(prob; tspan=(0.0, 3δ), alg=ORBIT(; δ=δ))
+    @test sol isa RA.ReachSolution
+    # when U is a singleton, the result coincides with the deterministic case
+    prob2 = @ivp(x' = A * x + B * u, x(0) ∈ X0, u ∈ Singleton([0.1, 0.1]), x ∈ X)
+    sol2 = solve(prob2; tspan=(0.0, 3δ), alg=ORBIT(; δ=δ))
+    @test length(sol) == length(sol2) == 4
+    @test all(center(set(sol[k])) ≈ center(set(sol2[k])) for k in eachindex(sol))
 
     # invariant
     X = BallInf(zeros(2), 100.0)
