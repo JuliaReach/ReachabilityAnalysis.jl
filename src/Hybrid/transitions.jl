@@ -472,6 +472,7 @@ function apply(tr::DiscreteTransition{<:IdentityMap,<:ZeroSet,GT,IT⁻,IT⁺},
     # precompute L = G ∩ I⁻ ∩ I⁺
     success, L = _intersection(G, I⁻, I⁺, HRepIntersection())
     !success && return EmptySet(dim(G))
+    L = HPolyhedron(L)
 
     m = length(Rs)
     Y = Vector{HPolytope{N,Vector{N}}}(undef, m)

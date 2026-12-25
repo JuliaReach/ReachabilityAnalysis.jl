@@ -191,7 +191,7 @@ end
     @test length(ensemble(solscstep)) == 10
 end
 
-@testset "Transitions with empty guard-invariant intersection" begin
+@testset "Transitions with template-hull intersection" begin
     using ReachabilityAnalysis: DiscreteTransition, apply
 
     # guard x ≤ 0 is disjoint from the source invariant x ≥ 1
@@ -209,4 +209,13 @@ end
     Rs = [ReachSet(Zonotope(zeros(2), [1.0 0; 0 1]), 0 .. 1)]
     Y = apply(tr, Rs, method)
     @test Y isa EmptySet && dim(Y) == 2
+
+    # guard x ≤ 0 intersects the source invariant x ≥ -1
+    tr = DiscreteTransition(; guard=HalfSpace([1.0, 0.0], 0.0),
+                            source_invariant=HalfSpace([-1.0, 0.0], 1.0),
+                            target_invariant=HalfSpace([0.0, 1.0], 10.0))
+    Rs = [ReachSet(convert(HPolytope, BallInf(zeros(2), 1.0)), 0 .. 1),
+          ReachSet(convert(HPolytope, BallInf([-0.5, 0.0], 1.0)), 1 .. 2)]
+    Y = apply(tr, Rs, method)
+    @test isequivalent(Y, Hyperrectangle(; low=[-1.0, -1.0], high=[0.0, 1.0]))
 end
