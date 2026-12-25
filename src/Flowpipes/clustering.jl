@@ -312,7 +312,6 @@ function _cluster_decompose_zono(fpz::AbstractVector{RT}, blocks,
     for (i, V) in enumerate(πfpz)
         Vch = ConvexHullArray(V)
         dim_blk = dim(Vch)
-        @assert dim_blk == 1 || dim_blk == 2
 
         if dim_blk == 2
             # epsilon-close approximation
@@ -327,6 +326,9 @@ function _cluster_decompose_zono(fpz::AbstractVector{RT}, blocks,
         elseif dim_blk == 1
             Yi = overapproximate(Vch, Interval)
             Yi = convert(Zonotope, Yi)
+
+        else
+            @assert false "expected a block of dimension 1 or 2, got $dim_blk"
         end
 
         Yi = Zonotope(Vector(Yi.center), Matrix(Yi.generators))

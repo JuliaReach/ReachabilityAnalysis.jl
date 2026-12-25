@@ -50,7 +50,7 @@ function reach_CARLIN(X0, F1, F2; alg, N, T, Δt, bloat, compress, A=nothing)
     return fp_bloated
 end
 
-function _compute_resets(resets::Int, T)
+function _compute_resets(resets::Int, T::Real)
     return mince(0 .. T, resets + 1)
 end
 

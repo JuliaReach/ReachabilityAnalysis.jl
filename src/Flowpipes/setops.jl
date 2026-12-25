@@ -156,11 +156,11 @@ end
 # =========================
 
 # extend LazySets concrete projection for other arguments
-LazySets.project(X::LazySet, vars::NTuple{D,Int}) where {D} = project(X, collect(vars))
+LazySets.project(X::LazySet, vars::NTuple{D,Int}) where {D} = project(X, collect(Int, vars))
 LazySets.project(X::LazySet; vars) = project(X, vars)
 
 # extend LazySets lazy projection for other arguments
-LazySets.Projection(X::LazySet, vars::NTuple{D,Int}) where {D} = Projection(X, collect(vars))
+LazySets.Projection(X::LazySet, vars::NTuple{D,Int}) where {D} = Projection(X, collect(Int, vars))
 LazySets.Projection(X::LazySet; vars) = Projection(X, vars)
 
 # ===============================
@@ -249,7 +249,7 @@ _to_vec(x::VECH{N,VT}) where {N,VT<:AbstractVector{N}} = broadcast(_to_vec, x)
 
 # concatenates lists of half-spaces such that the normal vectors of the final list
 # are all Vector
-_vcat(args::VECH...) = vcat(map(_to_vec, args)...)
+_vcat(args::VECH...)::Vector{<:HalfSpace} = vcat(map(_to_vec, args)...)
 
 # ------------------------
 # FallbackIntersection

@@ -410,13 +410,13 @@ function _Φ₂_blk(A, δ, alg)
     return _P₂_blk(P, n, alg)
 end
 
-@inline function _P_3n(A::AbstractMatrix{N}, δ, n) where {N}
+@inline function _P_3n(A::AbstractMatrix{N}, δ, n::Int) where {N}
     return [Matrix(A * δ) Matrix(δ * I, n, n) zeros(n, n);
             zeros(n, 2 * n) Matrix(δ * I, n, n);
             zeros(n, 3 * n)]::Matrix{N}
 end
 
-@inline function _P_3n(A::SparseMatrixCSC{N,M}, δ, n) where {N,M}
+@inline function _P_3n(A::SparseMatrixCSC{N,M}, δ, n::Int) where {N,M}
     return [sparse(A * δ) sparse(δ * I, n, n) spzeros(n, n);
             spzeros(n, 2 * n) sparse(δ * I, n, n);
             spzeros(n, 3 * n)]::SparseMatrixCSC{N,M}

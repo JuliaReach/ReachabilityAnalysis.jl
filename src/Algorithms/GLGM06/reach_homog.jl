@@ -16,7 +16,7 @@ function reach_homog_GLGM06!(F::Vector{ReachSet{N,Zonotope{N,VN,MN}}},
                              disjointness_method::AbstractDisjointnessMethod) where {N,VN,MN}
 
     # initial reach set
-    Δt = (zero(N) .. δ) + Δt0
+    Δt = (zero(δ) .. δ) + Δt0
     @inbounds F[1] = ReachSet(Ω0, Δt)
 
     k = 2
@@ -41,7 +41,7 @@ function reach_homog_GLGM06!(F::Vector{ReachSet{N,Zonotope{N,Vector{N},Matrix{N}
                              disjointness_method::AbstractDisjointnessMethod) where {N}
 
     # initial reach set
-    Δt = (zero(N) .. δ) + Δt0
+    Δt = (zero(δ) .. δ) + Δt0
     @inbounds F[1] = ReachSet(Ω0, Δt)
 
     n, p = size(Ω0.generators)
@@ -50,7 +50,7 @@ function reach_homog_GLGM06!(F::Vector{ReachSet{N,Zonotope{N,Vector{N},Matrix{N}
     Zout = Vector{Zonotope{N,Vector{N},Matrix{N}}}(undef, NSTEPS)
 
     if p == 0
-        Zout[1] = Zonotope(Ω0.center, zeros(N, n, 1))
+        Zout[1] = Zonotope(Ω0.center, hcat(zero(Ω0.center)))
         p = 1
     else
         Zout[1] = Ω0
@@ -83,7 +83,7 @@ function reach_homog_GLGM06!(F::Vector{ReachSet{N,Zonotope{N,VN,MN}}},
                              Δt0::TimeInterval,
                              disjointness_method::AbstractDisjointnessMethod) where {N,VN,MN}
     # initial reach set
-    Δt = (zero(N) .. δ) + Δt0
+    Δt = (zero(δ) .. δ) + Δt0
     @inbounds F[1] = ReachSet(Ω0, Δt)
 
     k = 2
@@ -111,7 +111,7 @@ function reach_homog_GLGM06!(F::Vector{ReachSet{N,Zonotope{N,Vector{N},Matrix{N}
                              Δt0::TimeInterval,
                              disjointness_method::AbstractDisjointnessMethod) where {N}
     # initial reach set
-    Δt = (zero(N) .. δ) + Δt0
+    Δt = (zero(δ) .. δ) + Δt0
     @inbounds F[1] = ReachSet(Ω0, Δt)
 
     n, p = size(Ω0.generators)
@@ -120,7 +120,7 @@ function reach_homog_GLGM06!(F::Vector{ReachSet{N,Zonotope{N,Vector{N},Matrix{N}
     Zout = Vector{Zonotope{N,Vector{N},Matrix{N}}}(undef, NSTEPS)
 
     if p == 0
-        Zout[1] = Zonotope(Ω0.center, zeros(N, n, 1))
+        Zout[1] = Zonotope(Ω0.center, hcat(zero(Ω0.center)))
         p = 1
     else
         Zout[1] = Ω0
@@ -156,7 +156,7 @@ function reach_homog_GLGM06!(F::Vector{ReachSet{N, Zonotope{N, VN, MN}}},
                              X::Universe) where {N, VN<:SVector, MN<:SMatrix}
 
     # initial reach set
-    Δt = zero(N) .. δ
+    Δt = zero(δ) .. δ
     F[1] = ReachSet(Ω0, Δt)
 
     G0 = genmat(Ω0)
@@ -194,7 +194,7 @@ function reach_homog_GLGM06!(F::Vector{ReachSet{N, Zonotope{N, VN, MN}}},
                              X::Universe) where {N, VN<:SVector, MN<:SMatrix}
 
     # initial reach set
-    Δt = zero(N) .. δ
+    Δt = zero(δ) .. δ
     F[1] = ReachSet(Ω0, Δt)
 
     k = 2
@@ -226,7 +226,7 @@ function reach_homog_GLGM06_inplace!(F::Vector{ReachSet{N, Zonotope{N, VN, MN}}}
                                      X::Universe,
                                      reduction_method::AbstractReductionMethod) where {N, VN, MN}
     # initial reach set
-    Δt = zero(N) .. δ
+    Δt = zero(δ) .. δ
     Ω0red = reduce_order(Ω0, max_order, reduction_method)
     F[1] = ReachSet(Ω0red, Δt)
     c_Ω0 = center(Ω0red)
@@ -268,7 +268,7 @@ function reach_homog_GLGM06_inplace_v2!(F::Vector{ReachSet{N, Zonotope{N, VN, MN
                                      X::Universe,
                                      reduction_method::AbstractReductionMethod) where {N, VN, MN}
     # initial reach set
-    Δt = zero(N) .. δ
+    Δt = zero(δ) .. δ
     Ω0red = reduce_order(Ω0, max_order, reduction_method) # may not preserve SArrays
 
     c_Ω0 = center(Ω0red)

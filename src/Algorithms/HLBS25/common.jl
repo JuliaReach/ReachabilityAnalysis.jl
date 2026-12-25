@@ -1,6 +1,6 @@
 @inline function _split_spz_components(P::SparsePolynomialZonotope{N}) where {N}
     n = dim(P)
-    P_poly = SparsePolynomialZonotope(center(P), genmat_dep(P), zeros(N, n, 0), expmat(P),
+    P_poly = SparsePolynomialZonotope(center(P), genmat_dep(P), Matrix{N}(undef, n, 0), expmat(P),
                                       indexvector(P))
     P_zono = Zonotope(zeros(N, n), genmat_indep(P))
     return P_poly, P_zono

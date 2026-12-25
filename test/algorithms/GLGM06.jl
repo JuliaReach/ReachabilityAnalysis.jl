@@ -76,6 +76,16 @@ end
     # `preallocate == false`
     sol = solve(ivp; T=2δ, alg=GLGM06(; δ=δ, preallocate=false))
     @test dim(sol) == 5
+
+    # initial set without generators, without and with invariant
+    A = [0.0 1.0; -1.0 0.0]
+    for X in (Universe(2), BallInf(zeros(2), 10.0))
+        ivp = @ivp(x' = A * x, x(0) ∈ Singleton([1.0, 0.0]), x ∈ X)
+        sol = solve(ivp; T=0.03, alg=GLGM06(; δ=0.01, approx_model=NoBloating()))
+        @test length(sol) == 3
+        @test ngens(set(sol[2])) == 1 && iszero(genmat(set(sol[2])))
+        @test center(set(sol[3])) ≈ [cos(0.02), -sin(0.02)]
+    end
 end
 
 @testset "GLGM06 algorithm: inhomogeneous" begin

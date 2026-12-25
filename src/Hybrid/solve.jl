@@ -52,10 +52,10 @@ function solve(ivp::IVP{<:AbstractHybridSystem}, args...;
     explored_list = typeof(waiting_list)()
 
     # preallocate output flowpipe strictly contained in each source invariant
+    STwl = setrep(waiting_list)
+    RTwl = ReachSet{N,STwl}
+    out_in_inv = Vector{Flowpipe{N,RTwl,Vector{RTwl}}}()
     if intersect_source_invariant
-        STwl = setrep(waiting_list)
-        RTwl = ReachSet{N,STwl}
-        out_in_inv = Vector{Flowpipe{N,RTwl,Vector{RTwl}}}()
         sizehint!(out_in_inv, max_jumps + 1)
     end
 

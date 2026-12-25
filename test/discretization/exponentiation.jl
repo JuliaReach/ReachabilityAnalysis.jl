@@ -23,4 +23,9 @@ using ReachabilityAnalysis.Exponentiation: _exp
     # Padé approximation
     @test_throws ArgumentError _exp(A, δ, PadeExpAlg())
     @test _exp(sparse(A), δ, PadeExpAlg()) ≈ expAδ
+
+    # Φ₂ via the block-matrix method (dense and sparse) agrees with the inverse method
+    Φ2 = Φ₂(A, δ, BaseExp, true)
+    @test Φ₂(A, δ, BaseExp, false) ≈ Φ2
+    @test Φ₂(sparse(A), δ, BaseExp, false) ≈ Φ2
 end

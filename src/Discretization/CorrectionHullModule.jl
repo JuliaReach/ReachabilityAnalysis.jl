@@ -148,9 +148,9 @@ function discretize(ivp::IVP{<:CLCCS,<:LazySet}, δ, alg::CorrectionHull)
 
     origin_not_contained_in_U = zeros(dim(U)) ∉ Uz
 
+    u = center(Uz)
     if origin_not_contained_in_U
         # shift U to origin
-        u = center(Uz)
         Uz = Zonotope(zeros(dim(U)), genmat(Uz))
     end
 
@@ -175,7 +175,7 @@ function discretize(ivp::IVP{<:CLCCS,<:LazySet}, δ, alg::CorrectionHull)
     # Ω0 = _apply_setops(Ω0, alg.setops) # TODO requires to add `setops` field to the struct
 
     # compute C(δ) * U
-    Ud = _overapproximate(Cδ * Uz, Zonotope)
+    Ud = _overapproximate(Cδ * Uz, Zonotope)::Zonotope  # help JET with inference
 
     # add inputs to Ω0
     Ω0 = minkowski_sum(Ω0, Ud)

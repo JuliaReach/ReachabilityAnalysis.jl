@@ -6,6 +6,7 @@ module ForwardModule
 using ..DiscretizationModule
 using ..Exponentiation: _exp, _alias, BaseExp, elementwise_abs, Φ₂
 using ..ApplySetops: _apply_setops
+import IntervalArithmetic as IA
 using IntervalArithmetic: hull
 using MathematicalSystems: ConstrainedLinearContinuousSystem,
                            ConstrainedLinearControlContinuousSystem,
@@ -121,7 +122,7 @@ function discretize(ivp::IVP{<:CLCS,Interval{N}}, δ, ::Forward) where {N}
     #P2A_abs = (1/a_sqr) * (Φ - one(N) - aδ)
     E⁺ = (Φ - one(N) - aδ) * convert(Interval, symmetric_interval_hull(X0)).dat
 
-    Ω0 = Interval(hull(X0.dat, Φ * X0.dat + E⁺))
+    Ω0 = Interval(hull(X0.dat, Φ * X0.dat + E⁺)::IA.Interval)
 
     X = stateset(ivp)
     # the system constructor creates a matrix

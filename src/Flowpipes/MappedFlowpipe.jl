@@ -32,7 +32,7 @@ the given variables `vars`.
 """
 function LazySets.Projection(fp::AbstractFlowpipe, vars::NTuple{D,Int}) where {D}
     # TODO: assert that vars belong to the variables of the flowpipe
-    M = projection_matrix(collect(vars), dim(fp), Float64)
+    M = projection_matrix(collect(Int, vars), dim(fp), Float64)
     func = @map(x -> M * x)
     return MappedFlowpipe(fp, func)
 end
