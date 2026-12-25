@@ -51,6 +51,11 @@ end
 
     # membership
 
+    # box approximation
+    bfp = box_approximation(fp)
+    @test bfp isa Flowpipe && length(bfp) == length(fp)
+    @test setrep(bfp) <: Hyperrectangle
+    @test all(set(fp[k]) ⊆ set(bfp[k]) for k in (1, length(fp)))
 end
 
 @testset begin

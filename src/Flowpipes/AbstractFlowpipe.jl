@@ -248,4 +248,4 @@ issubset(F::AbstractFlowpipe, Y::AbstractLazyReachSet) = all(R ⊆ set(Y) for R 
 # Methods to overapproximate
 # ------------------------------
 
-box_approximation(F::AbstractFlowpipe; kwargs...) = overapproximate(F, Hyperrectangle; kwargs...)
+box_approximation(F::AbstractFlowpipe) = overapproximate(F, Hyperrectangle)
