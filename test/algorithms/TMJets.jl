@@ -104,4 +104,14 @@ sol = solve(P, T=7.0, alg=alg)
     X0 = Zonotope([0.0], [1.0 0.5 0.5 0.0]) × Interval(0, 1)
     X = _initialize(X0, 2, 8)
     @test length(X) == 2
+
+    # product of a zonotope of order 1 and an interval
+    X0 = Zonotope([0.0], hcat([1.0])) × Interval(0, 1)
+    X = _initialize(X0, 2, 8)
+    @test length(X) == 2
+
+    # product of a zonotope with a diagonal block of generators and an interval
+    X0 = Zonotope([0.0, 0.0], [1.0 0.5 0.0 0.5 0.0; 0.0 0.5 1.0 0.0 0.5]) × Interval(0, 1)
+    # TODO DimensionMismatch in `_overapproximate_structured_full`
+    @test_broken _initialize(X0, 2, 8) isa Vector
 end

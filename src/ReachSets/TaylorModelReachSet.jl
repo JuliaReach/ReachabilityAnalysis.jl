@@ -561,7 +561,7 @@ function _overapproximate_structured(Zcp::CartesianProduct{N,<:Zonotope,<:Interv
     # diagonal part
     @inbounds begin
         pi = IA.mid(Y.dat) + zero(TaylorN(1; order=orderQ))
-        d = diam(Y.dat) / 2
+        d = IA.diam(Y.dat) / 2
         rem = IA.interval(-d, d)
         vTM[n] = TaylorModel1(Taylor1(pi, orderT), rem, zeroI, Δtn)
     end
@@ -605,7 +605,7 @@ function _overapproximate_structured_full(Zcp::CartesianProduct{N,<:Zonotope,<:I
     # fill the final row, which correspponds to the "interval" variable: (n+1)-th
     I = Zcp.Y.dat
     pi = IA.mid(I) + zero(TaylorN(n + 1; order=orderQ))
-    d = diam(I) / 2
+    d = IA.diam(I) / 2
     rem = IA.interval(-d, d)
     @inbounds vTM[n + 1] = TaylorModel1(Taylor1(pi, orderT), rem, zeroI, Δtn)
 
