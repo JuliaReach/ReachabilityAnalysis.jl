@@ -2,7 +2,7 @@ module HLBS25Module
 
 using ..ReachabilityAnalysis: AbstractContinuousPost, Flowpipe, IDGenerator,
                               ReachSet, TimeInterval, compute_nsteps, discretize,
-                              fresh!, hasinput, synchronize!, tend, zeroI, zeroT
+                              fresh!, hasinput, synchronize!, tend, zeroT
 using ..CorrectionHullMatrixZonotopeModule: CorrectionHullMatrixZonotope,
                                             overapproximate_discrete_input_split
 
