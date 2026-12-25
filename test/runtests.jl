@@ -46,6 +46,7 @@ TEST_FILES = fn([
                  @ts("discretization/exponentiation.jl"),
                  "discretization/CorrectionHull.jl",
                  "discretization/ForwardBackward.jl",
+                 "discretization/Overapproximate.jl",
                  "flowpipes/flowpipes.jl",
                  @ts("flowpipes/setops.jl"),
                  "reachsets/reachsets.jl",

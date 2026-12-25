@@ -54,6 +54,12 @@ using ReachabilityAnalysis, Test
     @test setrep(sol2) == setrep(alg) ==
           SparsePolynomialZonotope{N,Vector{N},Matrix{N},Matrix{N},Matrix{Int},Vector{Int}}
     @test rsetrep(alg) == ReachSet{N,setrep(alg)}
+
+    # discrete post without specifying the initial time
+    ivp_discr = discretize(prob, δ, alg.approx_model)
+    fp = ReachabilityAnalysis.post(alg, ivp_discr, 10)
+    @test length(fp) == 10
+    @test tstart(fp) == 0.0
 end
 
 @testset "HLBS25 algorithm: inhomogeneous case" begin

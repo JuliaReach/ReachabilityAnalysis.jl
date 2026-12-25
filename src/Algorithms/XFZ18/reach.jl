@@ -82,20 +82,20 @@ function load_XFZ18_reach()
 
             return (ϵopt, Punder, Pover)
         end
+
+        function post(::XFZ18, 𝒮::PolynomialContinuousSystem, 𝑂)
+            # construct sum-of-squares problem
+            model = build_sos(𝒮, opt)
+
+            # solve the sum-of-squares optimization
+            solve_sos(model)
+
+            # extract under and over approximations
+            ϵopt, Punder, Pover = extract_approximations(model, 𝑂)
+
+            # returns the polynomial under and overapproximations of the reach set
+            # for any t ∈ [0, T]
+            return (Punder, Pover)
+        end
     end
 end  # quote / load_XFZ18_reach()
-
-function post(::XFZ18, 𝒮::PolynomialContinuousSystem, 𝑂)
-    # construct sum-of-squares problem
-    model = build_sos(𝒮, opt)
-
-    # solve the sum-of-squares optimization
-    solve_sos(model)
-
-    # extract under and over approximations
-    ϵopt, Punder, Pover = extract_approximations(model, 𝑂)
-
-    # returns the polynomial under and overapproximations of the reach set
-    # for any t ∈ [0, T]
-    return (Punder, Pover)
-end

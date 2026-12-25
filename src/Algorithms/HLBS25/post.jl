@@ -13,7 +13,7 @@ end
 
 # discrete post
 function post(alg::HLBS25{N}, ivp::IVP{<:AbstractDiscreteSystem}, NSTEPS=nothing;
-              Δt0::TimeInterval=zeroI, kwargs...) where {N}
+              Δt0::TimeInterval=zeroT, kwargs...) where {N}
     @unpack δ, approx_model, taylor_order, max_order, max_order_zono, reduction_method, recursive, idg = alg
 
     if isnothing(NSTEPS)

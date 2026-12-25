@@ -26,6 +26,16 @@ end
     @test ρ(d, R) == 2.0
     d = 2 * d
     @test ρ(d, R) == 4.0
+
+    # vector of reach-sets
+    R1 = ReachSet(BallInf(zeros(2), 1.0), 0 .. 1)
+    R2 = ReachSet(BallInf(ones(2), 1.0), 1 .. 2)
+    Rvec = [R1, R2]
+    d = [1.0, 0.0]
+    @test ρ(d, Rvec) == 2.0
+    @test ρ(d, view(Rvec, 1:1)) == 1.0
+    @test σ(d, Rvec)[1] == 2.0
+    @test σ(d, view(Rvec, 1:1))[1] == 1.0
 end
 
 @testset "Reach-set projections" begin

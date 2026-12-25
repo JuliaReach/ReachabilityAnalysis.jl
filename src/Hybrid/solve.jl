@@ -291,11 +291,14 @@ function _distribute_mixed(ivp::IVP{HS,ST};
                            intersection_method=nothing, # not used
                            check_invariant=false,
                            intersect_invariant=false) where {HS<:HybridSystem,ST<:LazySet}
+    # TODO `MixedWaitingList` is not fully implemented yet (e.g., `push!` is missing)
+    throw(ErrorException("`MixedWaitingList` is not implemented yet"))
+
     H = system(ivp)
     X0 = initial_state(ivp)
     N = eltype(X0)
 
-    waiting_list = MixedWaitingList{TimeInterval,Vector{<:LazySet}}()
+    waiting_list = MixedWaitingList{TimeInterval,StateInLocation}()
 
     if !check_invariant
         for loc in states(H)

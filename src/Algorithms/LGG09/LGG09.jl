@@ -132,7 +132,7 @@ end
 
 step_size(alg::LGG09) = alg.δ
 numtype(::LGG09{N}) where {N} = N
-setrep(alg::LGG09) = setrep(alg.template)
+setrep(alg::LGG09) = setrep(rsetrep(alg))
 
 function rsetrep(::LGG09{N,AM,VN,TN}) where {N,AM,VN,TN}
     SN = SubArray{N,1,Matrix{N},Tuple{Slice{OneTo{Int}},Int},true}

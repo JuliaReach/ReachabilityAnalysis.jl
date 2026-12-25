@@ -51,6 +51,11 @@ end
 
     # membership
 
+    # box approximation
+    bfp = box_approximation(fp)
+    @test bfp isa Flowpipe && length(bfp) == length(fp)
+    @test setrep(bfp) <: Hyperrectangle
+    @test all(set(fp[k]) ⊆ set(bfp[k]) for k in (1, length(fp)))
 end
 
 @testset begin
@@ -92,6 +97,17 @@ end
     @test setrep(fp) == Singleton{Float64,Vector{Float64}}
 end
 
+@testset "Mapped flowpipe" begin
+    R1 = ReachSet(BallInf(zeros(3), 1.0), 0 .. 1)
+    R2 = ReachSet(BallInf(ones(3), 1.0), 1 .. 2)
+    fp = ShiftedFlowpipe(Flowpipe([R1, R2]), 1.0)
+    # lazy projection of a flowpipe without a specialized method
+    mfp = Projection(fp, (1, 3))
+    @test mfp isa MappedFlowpipe
+    @test mfp.F === fp
+    @test mfp.func.A == [1.0 0 0; 0 0 1]
+end
+
 @testset "Hybrid flowpipe time evaluation" begin
     X = Interval(0 .. 1)
     δ = 0.1
@@ -111,6 +127,13 @@ end
     X = Interval(0 .. 1)
     δ = 0.1
     F1 = Flowpipe([ReachSet(X, (0 .. δ) + k * δ) for k in 0:10])
+
+    # lazy clustering with a given partition
+    C = cluster(F1, 8:10, LazyClustering([[1, 2], [3]]))
+    @test length(C) == 2 && all(Ci -> Ci isa ReachSet, C)
+    @test tstart(C[1]) ≈ tstart(F1[8]) && tend(C[1]) ≈ tend(F1[9])
+    C = cluster(F1, 8:10, LazyClustering([[1, 2], [3]]; convex=false))
+    @test length(C) == 2 && C[1] == view(F1, 8:9) && C[2] == view(F1, 10:10)
 
     #= TODO requires LazySets#2157
     N = eltype(X)

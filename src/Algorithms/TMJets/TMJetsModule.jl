@@ -10,8 +10,8 @@ using ..ReachabilityAnalysis: AbstractContinuousPost, AbstractDisjointnessMethod
 import IntervalArithmetic as IA
 using IntervalBoxes: IntervalBox
 using LazySets: AbstractHyperrectangle, AbstractZonotope, CartesianProduct,
-                Interval, LazySet, Zonotope, box_approximation, dim, order,
-                overapproximate, set
+                Hyperrectangle, Interval, LazySet, Zonotope, box_approximation,
+                dim, order, overapproximate, set, ×
 using LinearAlgebra: isdiag
 using MathematicalSystems: AbstractContinuousSystem, IVP, initial_state,
                            isaffine, islinear, statedim, stateset

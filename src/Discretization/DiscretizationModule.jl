@@ -3,8 +3,7 @@ Interface for conservative time discretization methods.
 """
 module DiscretizationModule
 
-using MathematicalSystems: AbstractContinuousSystem, AbstractInput,
-                           ConstantInput, IVP, nextinput
+using MathematicalSystems: AbstractInput, ConstantInput, IVP, nextinput
 import IntervalArithmetic as IA
 using IntervalMatrices: IntervalMatrix
 using LazySets: SymmetricIntervalHull
@@ -22,10 +21,6 @@ next_set(inputs::ConstantInput) = collect(nextinput(inputs, 1))[1]
 next_set(inputs::AbstractInput, state::Int64) = collect(nextinput(inputs, state))[1]
 
 abstract type AbstractApproximationModel end
-
-function _default_approximation_model(::IVP{<:AbstractContinuousSystem})
-    return Forward()
-end
 
 # some algorithms require a polyhedral computations backend
 hasbackend(alg::AbstractApproximationModel) = false

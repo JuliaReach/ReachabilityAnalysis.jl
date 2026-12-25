@@ -4,7 +4,7 @@ using ..ReachabilityAnalysis: AbstractContinuousPost, Flowpipe, ReachSet,
                               TimeInterval, compute_nsteps, homogenize, zeroT,
                               _normalize
 using ..DiscretizationModule: next_set
-using ..Exponentiation: _exp
+using ..Exponentiation: _exp, Φ₁_u
 using ..NoBloatingModule: NoBloating
 
 using IntervalArithmetic.Symbols: (..)

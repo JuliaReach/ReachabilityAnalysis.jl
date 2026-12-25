@@ -2,15 +2,17 @@ module QINTModule
 
 using ..ReachabilityAnalysis: AbstractContinuousPost, Flowpipe, HybridFlowpipe,
                               INT, ReachSet, StateInLocation, TimeInterval,
-                              WaitingList, hasinput, state, tend, tspan, tstart,
-                              zeroT, _normalize, _TimeInterval
+                              WaitingList, state, tend, tspan, tstart,
+                              zeroT
+#                             hasinput, _TimeInterval, _normalize
 using ..ForwardModule: Forward
 
 using IntervalArithmetic: mid
 using LazySets: ConvexHullArray, Interval, overapproximate, set, ⊕
 using MathematicalSystems: AbstractContinuousSystem, AffineContinuousSystem,
-                           IVP, initial_state, statedim
-using Parameters: @unpack
+                           IVP, statedim
+#                          initial_state
+# using Parameters: @unpack
 
 import ..ReachabilityAnalysis: post, numtype, rsetrep, setrep, step_size
 
